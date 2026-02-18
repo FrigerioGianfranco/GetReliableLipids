@@ -1,0 +1,13 @@
+category	chain	minC	maxC	odd	oddC	minins	maxins	minO	maxO	exact
+Fatty acyls	1	16	32	TRUE	15;17;19	0	6	0	3	TRUE
+Glycerolipids	1	14	28	TRUE	15;17;19	0	6	0	4	FALSE
+Glycerolipids	2	14	28	FALSE	NA	0	6	0	4	FALSE
+Glycerolipids	3	14	28	FALSE	NA	0	6	0	4	FALSE
+Glycerolipids	4	14	28	FALSE	NA	0	6	0	4	TRUE
+Glycerophospholipids	1	16	28	FALSE	NA	0	6	0	4	FALSE
+Glycerophospholipids	2	16	28	FALSE	NA	0	6	0	4	FALSE
+Glycerophospholipids	3	16	28	FALSE	NA	0	6	0	4	FALSE
+Glycerophospholipids	4	16	28	FALSE	NA	0	6	0	4	FALSE
+Sphingolipids	1	16	18	FALSE	NA	0	2	NA	NA	TRUE
+Sphingolipids	2	16	28	FALSE	NA	NA	NA	NA	NA	TRUE
+Sphingolipids	3	16	28	FALSE	NA	NA	NA	NA	NA	TRUE

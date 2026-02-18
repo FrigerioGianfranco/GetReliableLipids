@@ -1,38 +1,54 @@
 #' Find internal standards.
 #'
-#' Given a table imported with GRL_importMSDIAL, it finds the internal standards by looking for deuterated compounds.
+#' Given a list imported with GRL_importMSDIAL, it finds the internal standards by looking for deuterated compounds.
 #'
-#' @param GRL a table imported with GRL_importMSDIAL.
+#' @param GRL a list imported with GRL_importMSDIAL.
 #'
-#' @return The tibble with an additional 'IS' column indicating which features are internal standards.
+#' @return The list in which the tables have an additional 'IS' column indicating which features are internal standards.
 #'
 #' @export
 GRL_findIS <- function(GRL) {
 
-  if (!is.data.frame(GRL)) {stop("GRL must be a data frame")}
-  if (!"kept"%in%colnames(GRL)) {stop("GRL should contain a column names 'kept'")}
-  if (!"Metabolite_name"%in%colnames(GRL)) {stop("GRL should contain a column named 'Metabolite_name'")}
-  if ("IS" %in% colnames(GRL)) {
-    GRL <- select(GRL, -IS)
-    warning("The 'IS' column was already present in the table, and now it will be replaced")
-  }
+  checkGRL(GRL)
 
-  GRL_output <- add_column(GRL,
-                           IS = rep(NA, nrow(GRL)),
-                           .before = "kept")
 
-  for (i in 1:nrow(GRL)) {
-    if (grepl("(d", GRL$Metabolite_name[i], fixed = TRUE)) {
-      GRL_output$IS[i] <- TRUE
-      GRL_output$kept[i] <- TRUE
-    } else {
-      GRL_output$IS[i] <- FALSE
+  checking_GRL_findIS_ondf <- function(GRLdf, polarity) {
+    if (!"Metabolite_name"%in%colnames(GRLdf)) {stop(paste0("GRL$", polarity, " should contain a column named 'Metabolite_name'"))}
+    if ("IS" %in% colnames(GRLdf)) {
+      GRLdf <- select(GRLdf, -IS)
+      warning("The 'IS' column was already present in GRL$", polarity , ", and now it will be replaced")
     }
   }
 
-    cat(paste0("\n\n", sum(GRL_output$IS, na.rm = TRUE), "  IS found.\n\n"))
+  GRL_findIS_ondf <- function(GRLdf, polarity) {
+    GRLdf_output <- add_column(GRLdf,
+                               IS = rep(NA, nrow(GRLdf)),
+                               .before = "kept")
 
-return(GRL_output)
+    for (i in 1:nrow(GRLdf)) {
+      if (grepl("(d", GRLdf$Metabolite_name[i], fixed = TRUE)) {
+        GRLdf_output$IS[i] <- TRUE
+        GRLdf_output$kept[i] <- TRUE
+      } else {
+        GRLdf_output$IS[i] <- FALSE
+      }
+    }
+
+    cat(paste0("\n ", polarity, ":\n  ", sum(GRLdf_output$IS, na.rm = TRUE), " IS found\n"))
+
+    return(GRLdf_output)
+  }
+
+
+
+  GRL_output <- GRL
+
+  if (!is.null(GRL$NEG)) {checking_GRL_findIS_ondf(GRLdf = GRL$NEG, polarity = "NEG")}
+  if (!is.null(GRL$POS)) {checking_GRL_findIS_ondf(GRLdf = GRL$POS, polarity = "POS")}
+  if (!is.null(GRL$NEG)) {GRL_output$NEG <- GRL_findIS_ondf(GRLdf = GRL$NEG, polarity = "NEG")}
+  if (!is.null(GRL$POS)) {GRL_output$POS <- GRL_findIS_ondf(GRLdf = GRL$POS, polarity = "POS")}
+
+  cat("\n")
+
+  return(GRL_output)
 }
-
-

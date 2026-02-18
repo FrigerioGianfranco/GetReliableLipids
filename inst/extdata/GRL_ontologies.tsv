@@ -1,0 +1,157 @@
+Ontology	To_consider	Category	Category_abbr	Main_class	Main_class_other	Lipid_subclass	Abbreviation	Description_chain_summed	Description_chain_separated	n_chain	RTmin	RTmax
+FA	TRUE	Fatty acyls	FA	Fatty acids and Conjugates	FA01	Free fatty acid	FA	FA 18:1	FA 18:1	1	0.5	NA
+OxFA	TRUE	Fatty acyls	FA	Fatty acids and Conjugates	FA01	Oxidized fatty acid	OxFA	FA 18:1;O	FA 18:1;O	1	NA	NA
+OxFA	TRUE	Fatty acyls	FA	Fatty acids and Conjugates	FA01	Oxidized fatty acid	OxFA	FA 18:1;O	FA 18:1;(2OH)	1	NA	NA
+NAGly	FALSE	Fatty acyls	FA	Fatty amides	FA08	N-acyl glycine	NAGly	NAGly 31:1;2O	NAGly 16:0;O(FA 15:0)	2	NA	NA
+NAGlySer	FALSE	Fatty acyls	FA	Fatty amides	FA08	N-acyl glycyl serine	NAGlySer	NAGlySer 31:1;2O	NAGlySer 16:0;O(FA 15:0)	2	NA	NA
+NAOrn	FALSE	Fatty acyls	FA	Fatty amides	FA08	N-acyl ornithine	NAOrn	NAOrn 32:1;2O	NAOrn 17:0;O(FA 15:0)	2	NA	NA
+NAE	TRUE	Fatty acyls	FA	Fatty amides	FA08	N-acyl ethanolamines	NAE	NAE 20:4	NAE 20:4	1	NA	NA
+CAR	TRUE	Fatty acyls	FA	Fatty esters	FA07	Acylcarnitine	CAR	CAR 18:1	CAR 18:1	1	NA	NA
+FAHFA	FALSE	Fatty acyls	FA	Fatty esters	FA07	Fatty acid ester of hydroxyl fatty acid	FAHFA	FAHFA 34:1;O	FAHFA 16:0/18:1;O	2	NA	NA
+DG	TRUE	Glycerolipids	GL	Diradylglycerols	GL02	Diacylglycerol	DG	DG 38:4	DG 18:0_20:4	2	0.5	7
+EtherDG	TRUE	Glycerolipids	GL	Diradylglycerols	GL02	Ether-linked diacylglycerol	EtherDG	DG O-34:1	DG O-18:1_16:0	2	NA	NA
+DGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Digalactosyldiacylglycerol	DGDG	DGDG 34:1	DGDG 16:0_18:1	2	NA	NA
+EtherDGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Ether-linked digalactosyldiacylglycerol	EtherDGDG	DGDG O-38:4	DGDG O-18:0_20:4	2	NA	NA
+EtherMGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Ether-linked monogalactosyldiacylglycerol	EtherMGDG	MGDG O-32:0	MGDG O-16:0_16:0	2	NA	NA
+MGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Monogalactosyldiacylglycerol	MGDG	MGDG 34:1	MGDG 16:0_18:1	2	NA	NA
+SQDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Sulfoquinovosyl diacylglycerol	SQDG	SQDG 34:1	SQDG 16:0_18:1	2	NA	NA
+MGMG	FALSE	Glycerolipids	GL	Glycosylmonoradylglycerols	GL04	Monogalactosylmonoacylglycerol	MGMG	MGMG 18:1	MGMG 18:1	1	NA	NA
+SMGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Semino lipid	SMGDG	SMGDG 40:4	SMGDG 18:0_22:4	2	NA	NA
+EtherSMGDG	FALSE	Glycerolipids	GL	Glycosyldiradylglycerols	GL05	Semino lipid	EtherSMGDG	SMGDG O-30:0	SMGDG O-16:0_14:0	2	NA	NA
+MG	TRUE	Glycerolipids	GL	Monoradylglycerols	GL01	Monoacylglycerol	MG	MG 18:0	MG 18:0	1	0.5	NA
+ADGGA	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	Acyl diacylglyceryl glucuronide	ADGGA	ADGGA 50:2	ADGGA 16:0_18:2_16:0	3	NA	NA
+DGCC	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	Diacylglyceryl-3-O-carboxyhydroxymethylcholine	DGCC	DGCC 34:1	DGCC 16:0_18:1	2	NA	NA
+DGGA	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	Diacylglyceryl glucuronide	DGGA	DGGA 34:2	DGGA 16:0_18:2	2	NA	NA
+DGTS/A	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	"Diacylglyceryl trimethylhomoserine/diacylglyceryl hydroxymethyl-N,N,N-trimethyl-?-alanine"	DGTS/A	DGTS 34:1	DGTS 16:0_18:1	2	NA	NA
+LDGCC	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	Lysodiacylglyceryl-3-O-carboxyhydroxymethylcholine	LDGCC	LDGCC 16:0	LDGCC 16:0	1	NA	NA
+LDGTS/A	FALSE	Glycerolipids	GL	Other Glycerolipids	GL00	"Lysodiacylglyceryl trimethylhomoserine/Lysodiacylglyceryl hydroxymethyl-N,N,N-trimethyl-?-alanine"	LDGTS/A	LDGTS 18:1	LDGTS 18:1	1	NA	NA
+EtherTG	TRUE	Glycerolipids	GL	Triradylglycerols	GL03	Ether-linked triacylglycerol	EtherTG	TG O-56:7	TG O-16:0_18:1_22:6	3	NA	NA
+TG	TRUE	Glycerolipids	GL	Triradylglycerols	GL03	Triacylglycerol	TG	TG 56:8	TG 16:0_18:2_22:6	3	NA	NA
+OxTG	TRUE	Glycerolipids	GL	Triradylglycerols	GL03	Oxidized triglyceride	OxTG	TG 54:5;1O	TG 18:1_18:2_18:2;1O	3	NA	NA
+TG_EST	TRUE	Glycerolipids	GL	Triradylglycerols	GL03	Triacylglycerol estolides	TG-EST	TG 70:5;O2	TG 18:1_18:1_16:0;1O(FA 18:2)	4	NA	NA
+LPA	FALSE	Glycerophospholipids	GP	Glycerophosphates	GP10	Lysophosphatidic acid	LPA	LPA 16:0	LPA 16:0	1	NA	NA
+PA	TRUE	Glycerophospholipids	GP	Glycerophosphates	GP10	Phosphatidic acid	PA	PA 34:1	PA 16:0_18:1	2	2	9
+EtherLPC	TRUE	Glycerophospholipids	GP	Glycerophosphocholines	GP01	Ether-linked lysophosphatidylcholine	EtherLPC	LPC O-18:1	LPC O-18:1	1	NA	NA
+EtherPC	TRUE	Glycerophospholipids	GP	Glycerophosphocholines	GP01	Ether-linked phosphatidylcholine	EtherPC	PC O-38:4	PC O-18:0_20:4	2	NA	NA
+LPC	TRUE	Glycerophospholipids	GP	Glycerophosphocholines	GP01	Lysophophatidylcholine	LPC	LPC 18:1	LPC 18:1	1	NA	NA
+PC	TRUE	Glycerophospholipids	GP	Glycerophosphocholines	GP01	Phosphatidylcholine	PC	PC 38:4	PC 18:0_20:4	2	NA	NA
+EtherLPE	TRUE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	Ether-linked lysophosphatidylethanolamine	EtherLPE	LPE O-18:1	LPE O-18:1	1	NA	NA
+EtherPE	TRUE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	Ether-linked phosphatidylethanolamine	EtherPE	PE O-38:4	PE O-18:0_20:4	2	NA	NA
+EtherPE(P)	TRUE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	Ether-linked phosphatidylethanolamine	EtherPE(P)	PE P-38:3	PE P-18:0_20:3	2	NA	NA
+LNAPE	FALSE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	N-acyl-lysophosphatidylethanolamine	LNAPE	LPE-N (FA)34:2	LPE-N (FA 18:2)16:0	2	NA	NA
+LPE	TRUE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	Lysophosphatidylethanolamine	LPE	LPE 18:1	LPE 18:1	1	NA	NA
+PE	TRUE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	Phosphatidylethanolamine	PE	PE 38:4	PE 18:0_20:4	2	NA	NA
+BMP	FALSE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Bismonoacylglycerophosphate	BMP	BMP 40:5	BMP 18:1_22:4	2	NA	NA
+EtherLPG	TRUE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Ether-linked lysophosphatidylglycerol	EtherLPG	LPG O-18:1	LPG O-18:1	1	NA	NA
+EtherPG	TRUE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Ether-linked phosphatidylglycerol	EtherPG	PG O-34:1	PG O-18:1_16:0	2	NA	NA
+HBMP	FALSE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Hemibismonoacylglycerophosphate	HBMP	HBMP 56:8	HBMP 16:0_18:2_22:6	3	NA	NA
+LPG	TRUE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Lysophosphatidylglycerol	LPG	LPG 18:1	LPG 18:1	1	NA	NA
+PG	TRUE	Glycerophospholipids	GP	Glycerophosphoglycerols	GP04	Phosphatidylglycerol	PG	PG 38:4	PG 18:0_20:4	2	NA	NA
+CL	TRUE	Glycerophospholipids	GP	Glycerophosphoglycerophosphoglycerols	GP12	Cardiolipin	CL	CL 70:5	CL 16:0_18:1_18:2_18:2	4	NA	NA
+DLCL	FALSE	Glycerophospholipids	GP	Glycerophosphoglycerophosphoglycerols	GP12	Dilysocardiolipin	DLCL	DLCL 34:2	DLCL 16:0_18:2	2	NA	NA
+MLCL	FALSE	Glycerophospholipids	GP	Glycerophosphoglycerophosphoglycerols	GP12	Lysocardiolipin	MLCL	MLCL 56:7	MLCL 16:0_16:0_16:0	3	NA	NA
+Ac2PIM1	FALSE	Glycerophospholipids	GP	Glycerophosphoinositolglycans	GP15	Diacylated phosphatidylinositol monomannoside	Ac2PIM1	Ac2PIM1 38:0	Ac2PIM1 18:0_20:0	2	NA	NA
+Ac2PIM2	FALSE	Glycerophospholipids	GP	Glycerophosphoinositolglycans	GP15	Diacylated phosphatidylinositol dimannoside	Ac2PIM2	Ac2PIM2 38:0	Ac2PIM2 18:0_20:0	2	NA	NA
+Ac3PIM2	FALSE	Glycerophospholipids	GP	Glycerophosphoinositolglycans	GP15	Triacylated phosphatidylinositol dimannoside	Ac3PIM2	Ac3PIM2 54:1	Ac3PIM2 16:0_18:1_20:0	3	NA	NA
+Ac4PIM2	FALSE	Glycerophospholipids	GP	Glycerophosphoinositolglycans	GP15	Tetraacylated phosphatidylinositol dimannoside	Ac4PIM2	Ac4PIM2 68:2	Ac4PIM2 16:0_18:1_16:1_18:0	4	NA	NA
+EtherPI	TRUE	Glycerophospholipids	GP	Glycerophosphoinositols	GP06	Ether-linked phosphatidylinositol	EtherPI	PI O-36:4	PI O-16:0_20:4	2	NA	NA
+LPI	TRUE	Glycerophospholipids	GP	Glycerophosphoinositols	GP06	Lysophosphatidylinositol	LPI	LPI 18:1	LPI 18:1	1	NA	NA
+PI	TRUE	Glycerophospholipids	GP	Glycerophosphoinositols	GP06	Phosphatidylinositol	PI	PI 38:4	PI 18:0_20:4	2	NA	NA
+EtherPS	TRUE	Glycerophospholipids	GP	Glycerophosphoserines	GP03	Ether-linked phosphatidylserine	EtherPS	PS O-38:4	PS O-18:0_20:4	2	NA	NA
+LNAPS	FALSE	Glycerophospholipids	GP	Glycerophosphoserines	GP03	N -acyl-lysophosphatidylserine	LNAPS	LPS-N (FA)34:0	LPS-N (FA 16:0)18:0	2	NA	NA
+LPS	TRUE	Glycerophospholipids	GP	Glycerophosphoserines	GP03	Lysophosphatidylserine	LPS	LPS 18:0	LPS 18:0	1	NA	NA
+PS	TRUE	Glycerophospholipids	GP	Glycerophosphoserines	GP03	Phosphatidylserine	PS	PS 38:4	PS 18:0_20:4	2	NA	NA
+PEtOH	FALSE	Glycerophospholipids	GP	Other Glycerophospholipids	GP00	Phosphatidylethanol	PEtOH	PEtOH 38:4	PEtOH 18:0_20:4	2	NA	NA
+PMeOH	FALSE	Glycerophospholipids	GP	Other Glycerophospholipids	GP00	Phosphatidylmethanol	PMeOH	PMeOH 34:2	PMeOH 16:0_18:2	2	NA	NA
+EtherOxPE	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Ether-linked oxidized phosphatidylethanolamine	EtherOxPE	PE O-38:6;O	PE O-16:0_22:6;O	2	NA	NA
+EtherOxPC	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Ether-linked oxidized phosphatidylcholine	EtherOxPC	PC O-34:2;O	PC O-16:0_18:2;O	2	NA	NA
+OxPC	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Oxidized phosphatidylcholine	OxPC	PC 34:2;O	PC 16:0_18:2;O	2	NA	NA
+OxPE	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Oxidized phosphatidylethanolamine	OxPE	PE 38:4;4O	PE 18:0_20:4;4O	2	NA	NA
+OxPG	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Oxidized phosphatidylglycerol	OxPG	PG 34:3;O	PG 16:0_18:3;O	2	NA	NA
+OxPI	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Oxidized phosphatidylinositol	OxPI	PI 38:4;4O	PI 18:0_20:4;4O	2	NA	NA
+OxPS	TRUE	Glycerophospholipids	GP	Oxidized glycerophospholipids	GP20	Oxidized phosphatidylserine	OxPS	PS 38:4;4O	PS 18:0_20:4;4O	2	NA	NA
+DMPE	FALSE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	N-Dimethylphosphatidylethanolamine	DMPE	DMPE 36:1	DMPE 16:0_18:1	2	NA	NA
+MMPE	FALSE	Glycerophospholipids	GP	Glycerophosphoethanolamines	GP02	N-Monomethylphosphatidylethanolamine	MMPE	DMPE 36:1	MMPE 16:0_18:1	2	NA	NA
+GPNAE	FALSE	Glycerophospholipids	GP	-	NA	Glycerophospho N-acyl ethanolamine	GPNAE	GPNAE 16:0	GPNAE 16:0	1	NA	NA
+VAE	FALSE	Prenol Lipids	PR	Isoprenoids	PR01	Vitamin A fatty acid ester	VAE	VAE 18:0	VAE 18:0	1	NA	NA
+CoQ	FALSE	Prenol Lipids	PR	Quinones and hydroquinones	PR02	Coenzyme Q	CoQ	CoQ10	CoQ10	NA	NA	NA
+VitaminE	FALSE	Prenol Lipids	PR	Quinones and hydroquinones	PR02	Vitamin E	VitaminE	Tocopherol	Tocopherol	NA	NA	NA
+LipidA	FALSE	Saccharolipids	SL	Acylaminosugars	SL01	Diphosphorylated hexaacyl Lipid A	LipidA	LipidA 98:0	LipidA 18:0-O-18:0_N-16:0-O-16:0_16:0_N-14:0	6	NA	NA
+GM3	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GM3	GM3	GM3 36:1;2O	GM3 18:1;2O/18:0	2	NA	NA
+GD1a	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GD1a	GD1a	GD1a 36:1;2O	GD1a 18:1;2O/18:0	2	NA	NA
+GD1b	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GD1b	GD1b	GD1b 36:1;2O	GD1b 18:1;2O/18:0	2	NA	NA
+GD2	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GD2	GD2	GD2 36:1;2O	-	2	NA	NA
+GD3	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GD3	GD3	GD3 36:1;2O	-	2	NA	NA
+GM1	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GM1	GM1	GM1 36:1;2O	GM1 18:1;2O/18:0	2	NA	NA
+GQ1b	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GQ1b	GQ1b	GQ1b 36:1;2O	GQ1b 18:1;2O/18:0	2	NA	NA
+GT1b	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Ganglioside GT1b	GT1b	GT1b 36:1;2O	GT1b 18:1;2O/18:0	2	NA	NA
+NGcGM3	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	NGcGM3	NGcGM3	NGcGM3 42:2;2O	NGcGM3 18:1;2O/24:1	2	NA	NA
+SHexCer	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Sulfatide	SHexCer	SHexCer 36:1;2O	SHexCer 18:1;2O/18:0	2	NA	NA
+SHexCer+O	FALSE	Sphingolipids	SP	Acidic glycosphingolipids	SP06	Oxidized sulfatide	SHexCer+O	SHexCer 36:1;3O	SHexCer 18:1;2O/18:0;O	2	NA	NA
+Cer_ADS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide alpha-hydroxy fatty acid-dihydrosphingosine	Cer-ADS	Cer 34:0;3O	Cer 18:0;2O/16:0;(2OH)	2	NA	NA
+Cer_AP	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide alpha-hydroxy fatty acid-phytospingosine	Cer-AP	Cer 42:1;4O	Cer 18:1;3O/24:0;(2OH)	2	NA	NA
+Cer_AS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide alpha-hydroxy fatty acid-sphingosine	Cer-AS	Cer 34:1;3O	Cer 18:1;2O/16:0;(2OH)	2	NA	NA
+Cer_BDS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide beta-hydroxy fatty acid-dihydrosphingosine	Cer-BDS	Cer 34:0;3O	Cer 18:0;2O/16:0;(3OH)	2	NA	NA
+Cer_BS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide beta-hydroxy fatty acid-sphingosine	Cer-BS	Cer 40:1;3O	Cer 16:1;2O/24:0;(3OH)	2	NA	NA
+Cer_HDS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide hydroxy fatty acid-dihydrosphingosine	Cer-HDS	Cer 36:0;3O	Cer 19:0;2O/17:0;O	2	NA	NA
+Cer_HS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide hydroxy fatty acid-sphingosine	Cer-HS	Cer 44:1;3O	Cer 20:1;2O/24:0;O	2	NA	NA
+Cer_EBDS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide Esterified beta-hydroxy fatty acid-dihydrosphingosine	Cer-EBDS	Cer 50:0;4O	Cer 18:0;2O/17:0;(3OH)(FA 15:0)	3	NA	NA
+Cer_EODS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide Esterified omega-hydroxy fatty acid-dihydrosphingosine	Cer-EODS	Cer 49:0;4O	Cer 18:0;2O/16:0;O(FA 15:0)	3	NA	NA
+Cer_EOS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide Esterified omega-hydroxy fatty acid-sphingosine	Cer-EOS	Cer 68:3;4O	Cer 18:1;2O/32:0;O(FA 18:2)	3	NA	NA
+Cer_NDS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide non-hydroxyfatty acid-dihydrosphingosine	Cer-NDS	Cer 44:0;2O	Cer 18:0;2O/26:0	2	NA	NA
+Cer_NP	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide non-hydroxyfatty acid-phytospingosine	Cer-NP	Cer 34:0;3O	Cer 18:0;3O/16:0	2	NA	NA
+Cer_NS	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide non-hydroxyfatty acid-sphingosine	Cer-NS	Cer 42:1;2O	Cer 18:1;2O/24:0	2	NA	NA
+CerP	TRUE	Sphingolipids	SP	Ceramides	SP02	Ceramide 1-phosphates	CerP	CerP 38:0;2O	CerP 18:0;2O/20:0	2	NA	NA
+AHexCer	FALSE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Acylhexosylceramide	AHexCer	AHexCer 56:1;3O	AHexCer (O-16:0)18:1;2O/22:0;O	3	NA	NA
+HexCer_ADS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide alpha-hydroxy fatty acid-dihydrosphingosine	HexCer-ADS	HexCer 38:0;3O	HexCer 18:0;2O/20:0;(2OH)	2	NA	NA
+HexCer_AP	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide alpha-hydroxy fatty acid-phytospingosine	HexCer-AP	HexCer 42:0;4O	HexCer 18:0;3O/24:0;(2OH)	2	NA	NA
+HexCer_AS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide alpha-hydroxy fatty acid-sphingosine	HexCer-AS	HexCer 38:1;3O	HexCer 18:1;2O/20:0;(2OH)	2	NA	NA
+HexCer_BDS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide beta-hydroxy fatty acid-dihydrosphingosine	HexCer-BDS	HexCer 38:0;3O	HexCer 18:0;2O/20:0;(3OH)	2	NA	NA
+HexCer_BS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide beta-hydroxy fatty acid-sphingosine	HexCer-BS	HexCer 38:1;3O	HexCer 18:1;2O/20:0;(3OH)	2	NA	NA
+HexCer_HDS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide hydroxyfatty acid-dihydrosphingosine	HexCer-HDS	HexCer 34:0;3O	HexCer 18:0;2O/16:0;O	2	NA	NA
+HexCer_HS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide hydroxyfatty acid-sphingosine	HexCer-HS	HexCer 42:2;3O	HexCer 18:1;2O/24:1;O	2	NA	NA
+HexCer_EOS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide Esterified omega-hydroxy fatty acid-sphingosine	HexCer-EOS	HexCer 68:3;4O	HexCer 18:1;2O/32:0;O(FA 18:2)	3	NA	NA
+HexCer_NDS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide non-hydroxyfatty acid-dihydrosphingosine	HexCer-NDS	HexCer 40:0;2O	HexCer 18:0;2O/22:0	2	NA	NA
+HexCer_NP	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide non-hydroxyfatty acid-phytospingosine	HexCer-NP	HexCer 38:1;3O	HexCer 18:1;3O/20:0	2	NA	NA
+HexCer_NS	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Hexosylceramide non-hydroxyfatty acid-sphingosine	HexCer-NS	HexCer 38:1;2O	HexCer 18:1;2O/20:0	2	NA	NA
+Hex2Cer	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Dihexosylceramide	Hex2Cer	Hex2Cer 34:1;2O	Hex2Cer 18:1;2O/16:0	2	NA	NA
+Hex3Cer	TRUE	Sphingolipids	SP	Neutral glycosphingolipids	SP05	Trihexosylceramide	Hex3Cer	Hex3Cer 34:1;2O	Hex3Cer 18:1;2O/16:0	2	NA	NA
+ASM	FALSE	Sphingolipids	SP	Phosphosphingolipids	SP03	Acylsphingomyelin	ASM	SM 52:2;3O	SM 16:1;2O(FA 18:0)/18:0	3	NA	NA
+PE_Cer	FALSE	Sphingolipids	SP	Phosphosphingolipids	SP03	Ceramide phosphoethanolamine	PE-Cer	PE-Cer 34:0;2O	PE-Cer 18:0;2O/16:0	2	NA	NA
+PE_Cer+O	FALSE	Sphingolipids	SP	Phosphosphingolipids	SP03	Oxidized ceramide phosphoethanolamine	PE-Cer+O	PE-Cer 34:0;3O	PE-Cer 18:0;2O/16:0;O	2	NA	NA
+PI_Cer+O	FALSE	Sphingolipids	SP	Phosphosphingolipids	SP03	Oxidized ceramide phosphoinositol	PI-Cer+O	PI-Cer 34:0;3O	PI-Cer 18:0;2O/16:0;O	2	NA	NA
+SM	TRUE	Sphingolipids	SP	Phosphosphingolipids	SP03	Sphingomyelin	SM	SM 38:1;2O	SM 18:1;2O/20:0	2	NA	NA
+SM+O	TRUE	Sphingolipids	SP	Phosphosphingolipids	SP03	Oxidized sphingomyelin	SM+O	SM 34:1;3O	SM 18:1;3O/16:0	2	NA	NA
+PhytoSph	FALSE	Sphingolipids	SP	Sphingoid bases	SP01	Phytosphingosine	PhytoSph	SPB 18:0;3O	SPB 18:0;3O	1	NA	NA
+SL	FALSE	Sphingolipids	SP	Sphingoid bases	SP01	Sulfonolipid	SL	SL 33:0;O	SL 18:0;O/15:0	2	NA	NA
+SL+O	FALSE	Sphingolipids	SP	Sphingoid bases	SP01	Oxidized sulfonolipid	SL+O	SL 33:1;2O	SL 17:0;O/16:1;O	2	NA	NA
+DHSph	TRUE	Sphingolipids	SP	Sphingoid bases	SP01	Sphinganine	DHSph	SPB 17:0;2O	SPB 17:0;2O	1	NA	NA
+Sph	TRUE	Sphingolipids	SP	Sphingoid bases	SP01	Sphingosine	Sph	SPB 18:1;2O	SPB 18:1;2O	1	NA	NA
+BASulfate	FALSE	Sterol Lipids	ST	Bile acids and derivatives	ST04	Cholic acid sulfate	BASulfate	ST 24:1;O5;S	CA;S	NA	NA	NA
+BileAcid	TRUE	Sterol Lipids	ST	Bile acids and derivatives	ST04	Cholic acid	BileAcid	ST 24:1;O5	CA	NA	NA	NA
+DCAE	FALSE	Sterol Lipids	ST	Bile acids and derivatives	ST04	Esterified deoxycholic acid	DCAE	SE 24:1;O4/18:1	DCAE 18:1	1	NA	NA
+AHexCAS	FALSE	Sterol Lipids	ST	Other Sterol lipids	ST00	Acylhexosyl campesterol	AHexCAS	ASG 28:1;O;Hex;FA 18:1	CAS;Hex;FA 18:1	1	NA	NA
+AHexCS	FALSE	Sterol Lipids	ST	Other Sterol lipids	ST00	Acylhexosyl cholesterol	AHexCS	ASG 27:1;O;Hex;FA 16:0	CS;Hex;FA 16:0	1	NA	NA
+AHexSIS	FALSE	Sterol Lipids	ST	Other Sterol lipids	ST00	Acylhexosyl sitosterol	AHexSIS	ASG 29:1;O;Hex;FA 18:1	SIS;Hex;FA 18:1	1	NA	NA
+AHexBRS	FALSE	Sterol Lipids	ST	Other Sterol lipids	ST00	Acylhexosyl brassicasterol	AHexBRS	ASG 28:2;O;Hex;FA 18:1	BRS;Hex;FA 18:1	1	NA	NA
+AHexSTS	FALSE	Sterol Lipids	ST	Other Sterol lipids	ST00	Acylhexosyl stigmasterol	AHexSTS	ASG 29:2;O;Hex;FA 18:1	STS;Hex;FA 18:1	1	NA	NA
+VitaminD	FALSE	Sterol Lipids	ST	Secosteroids	ST03	Vitamin D	VitaminD	Calcidiol	Calcidiol	NA	NA	NA
+SSulfate	FALSE	Sterol Lipids	ST	Steroid conjugates	ST05	Sterol sulfate	SSulfate	ST 27:1;O;S	CS;S	NA	NA	NA
+BRSE	FALSE	Sterol Lipids	ST	Sterols	ST01	Brassicasterol ester	BRSE	SE 28:2/22:6	BRSE 22:6	1	NA	NA
+CASE	FALSE	Sterol Lipids	ST	Sterols	ST01	Campesterol ester	CASE	SE 28:1/18:1	CASE 18:1	1	NA	NA
+CE	TRUE	Sterol Lipids	ST	Sterols	ST01	Cholesteryl ester	CE	SE 27:1/18:1	CE 18:1	1	NA	NA
+Cholesterol	TRUE	Sterol Lipids	ST	Sterols	ST01	Cholesterol	Cholesterol	ST 27:1;O	Cholesterol	NA	NA	NA
+SHex	FALSE	Sterol Lipids	ST	Sterols	ST01	Stigmasterol hexoside	SHex	SG 29:2;O;Hex	STS;Hex	NA	NA	NA
+SISE	FALSE	Sterol Lipids	ST	Sterols	ST01	Sitosterol ester	SISE	SE 29:1/18:1	SISE 18:1	1	NA	NA
+STSE	FALSE	Sterol Lipids	ST	Sterols	ST01	Stigmasterol ester	STSE	SE 29:2/18:1	STSE 18:1	1	NA	NA
+EGSE	FALSE	Sterol Lipids	ST	Sterols	ST01	Ergosterol ester	EGSE	SE 28:3/18:1	EGSE 18:1	1	NA	NA
+DEGSE	FALSE	Sterol Lipids	ST	Sterols	ST01	Dehydroergosterol ester	DEGSE	SE 28:4/18:1	DEGSE 18:1	1	NA	NA
+DSMSE	FALSE	Sterol Lipids	ST	Sterols	ST01	Desmosterol ester	DSMSE	SE 27:2/18:1	DSMSE 18:1	1	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Brassicasterol	ST	ST 28:2;O	Brassicasterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Campesterol	ST	ST 28:1;O	Campesterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Sitosterol	ST	ST 29:1;O	Sitosterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Stigmasterol	ST	ST 29:2;O	Stigmasterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Dihydrocholesterol	ST	ST 27:0;O	Dihydrocholesterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Ergosterol	ST	ST 28:3;O	Ergosterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Dehydroergosterol	ST	ST 28:4;O	Dehydroergosterol	NA	NA	NA
+ST	TRUE	Sterol Lipids	ST	Sterols	ST01	Desmosterol	ST	ST 27:2;O	Desmosterol	NA	NA	NA

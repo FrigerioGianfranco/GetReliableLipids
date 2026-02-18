@@ -11,7 +11,9 @@
 #' @import purrr
 #' @import readxl
 #' @import writexl
+#' @import progress
 #' @import GetFeatistics
+
 
 .onLoad <- function(libname, pkgname) {
   invisible()
