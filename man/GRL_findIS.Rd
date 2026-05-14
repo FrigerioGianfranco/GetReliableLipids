@@ -4,10 +4,27 @@
 \alias{GRL_findIS}
 \title{Find internal standards.}
 \usage{
-GRL_findIS(GRL)
+GRL_findIS(
+  GRL,
+  IS_table = NULL,
+  check_d = TRUE,
+  ppm_error = 20,
+  rt_window = 0.5,
+  ask = TRUE
+)
 }
 \arguments{
 \item{GRL}{a list imported with GRL_importMSDIAL.}
+
+\item{IS_table}{da capire o da fare meglio.}
+
+\item{check_d}{logical. Should deuterated compounds be automatically checked and classified as internal standards?}
+
+\item{ppm_error}{numeric of length 1. Is is the ppm error tolerance for the search of m/z for matching the internal standards with features in the table.}
+
+\item{rt_window}{numeric of length 1. If retention time references are provided in the list of Is, this is the window in minutes to match internal standards with features in the table.}
+
+\item{ask}{logical. If TRUE, it will ask on the R-console confirmation of the matches.}
 }
 \value{
 The list in which the tables have an additional 'IS' column indicating which features are internal standards.

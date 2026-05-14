@@ -6,13 +6,12 @@
 #' @param criteria NULL, or a data frame, or a character vector of length 1 with a file name in the local working directory of a table. Such table must contain the criteria such as the default one reported in extdata (which is the table that will be used if NULL is passed).
 #' @param ontologies  NULL, or a data frame, or a character vector of length 1 with a file name in the local working directory of a table. Such table must contain the information about the ontologies to consider, similarly to the table reported in extdata (which is the table that will be used if NULL is passed).
 #' @param only_on_kept logical. If TRUE (the default) it will run the check on features initially TRUE in the 'kept' column; if FALSE, on all features.
-#' @param permissive logical. If TRUE (the default), it will finally kept features that are valid considering the chain summed but not for the chain separated (or viceversa); if FALSE, such case will not be finally kept instead.
 #'
 #' @return The list in which the tables have six additional columns (kept_bynames_chain_summed, reason_bynames_chain_summed, kept_bynames_chain_separated, reason_bynames_chain_separated, kept_bynames, reason_bynames).
 #'
 #'
 #' @export
-GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = TRUE, permissive = TRUE) {
+GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = TRUE) {
 
   checkGRL(GRL)
 
@@ -51,8 +50,8 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
 
   colnames(criteria_tab_cheking) <- str_replace(colnames(criteria_tab_cheking), "^.", ~ str_to_lower(.x))
   if (any(duplicated(colnames(criteria_tab_cheking)))) {stop("There must not be duplicated names in the column names of the criteria tables")}
-  if (!all(c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact")%in%colnames(criteria_tab_cheking))) {stop(paste0("the following columns are missing from the criteria table:\n       ",
-                                                                                                                                                               paste0(c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact")[which(!c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact")%in%colnames(criteria_tab_cheking))], collapse = "    ")))}
+  if (!all(c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact", "permissive")%in%colnames(criteria_tab_cheking))) {stop(paste0("the following columns are missing from the criteria table:\n       ",
+                                                                                                                                                               paste0(c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact", "permissive")[which(!c("category", "chain", "minC", "maxC", "odd", "oddC", "minins", "maxins", "minO", "maxO", "exact", "permissive")%in%colnames(criteria_tab_cheking))], collapse = "    ")))}
 
 
   criteria_tab <- tibble(category = rep(NA_character_, nrow(criteria_tab_cheking)),
@@ -65,7 +64,8 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
                          maxins = rep(NA_integer_, nrow(criteria_tab_cheking)),
                          minO = rep(NA_integer_, nrow(criteria_tab_cheking)),
                          maxO = rep(NA_integer_, nrow(criteria_tab_cheking)),
-                         exact = rep(NA, nrow(criteria_tab_cheking)))
+                         exact = rep(NA, nrow(criteria_tab_cheking)),
+                         permissive = rep(NA, nrow(criteria_tab_cheking)))
 
   for (i in 1:nrow(criteria_tab_cheking)) {
     this_category <- criteria_tab_cheking$category[i]
@@ -127,6 +127,8 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
     }
     criteria_tab$exact[i] <- as.logical(criteria_tab_cheking$exact[i])
     if (is.na(criteria_tab$exact[i])) {stop(paste0("In the criteria table, row ", i, ", exact column, '", criteria_tab_cheking$exact[i] , "' is not a valid as that must be TRUE or FALSE"))}
+    criteria_tab$permissive[i] <- as.logical(criteria_tab_cheking$permissive[i])
+    if (is.na(criteria_tab$permissive[i])) {stop(paste0("In the criteria table, row ", i, ", permissive column, '", criteria_tab_cheking$permissive[i] , "' is not a valid as that must be TRUE or FALSE"))}
   }
   for (categ in unique(criteria_tab$category)) {
     this_index_categorydf <- which(categorydf$abbr==categ)
@@ -142,6 +144,7 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
     } else if (nrow(criteria_tab_fil)==1) {
       if (criteria_tab_fil$chain!=1) {stop(paste0("In the criteria table, the category '", categorydf$normalnames[this_index_categorydf], " [", categ, "]' contains inconsisitencies or lacks in the chain index"))}
     }
+    if (mean(criteria_tab_fil$permissive)!=0 & mean(criteria_tab_fil$permissive)!=1) {stop(paste0("In the criteria table, the category '", categorydf$normalnames[this_index_categorydf], " [", categ, "]' must have all TRUE or all FALSE for all chains in the permissive column"))}
   }
 
 
@@ -233,10 +236,6 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
   if (length(only_on_kept)!=1) {stop("only_on_kept must be exclusively TRUE or FALSE")}
   if (!is.logical(only_on_kept)) {stop("only_on_kept must be exclusively TRUE or FALSE")}
   if (is.na(only_on_kept)) {stop("only_on_kept must be exclusively TRUE or FALSE")}
-
-  if (length(permissive)!=1) {stop("permissive must be exclusively TRUE or FALSE")}
-  if (!is.logical(permissive)) {stop("permissive must be exclusively TRUE or FALSE")}
-  if (is.na(permissive)) {stop("permissive must be exclusively TRUE or FALSE")}
 
 
   getting_table_chains_components <- function(the_chain_name) {
@@ -833,7 +832,7 @@ GRL_bynames <- function(GRL, criteria = NULL, ontologies = NULL, only_on_kept = 
               GRLdf_output$reason_bynames[i] <- "valid ontology"
             } else {
 
-              if (permissive) {
+              if (criteria_tab[which(criteria_tab$category==this_category),]$permissive[1]) {
                 if (any(c(GRLdf_output$kept_bynames_chain_summed[i], GRLdf_output$kept_bynames_chain_separated[i]), na.rm = TRUE)) {
                   GRLdf_output$kept_bynames[i] <- TRUE
                 } else {

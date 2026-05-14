@@ -4,13 +4,7 @@
 \alias{GRL_bynames}
 \title{Get reliable lipids by names.}
 \usage{
-GRL_bynames(
-  GRL,
-  criteria = NULL,
-  ontologies = NULL,
-  only_on_kept = TRUE,
-  permissive = TRUE
-)
+GRL_bynames(GRL, criteria = NULL, ontologies = NULL, only_on_kept = TRUE)
 }
 \arguments{
 \item{GRL}{a list imported with GRL_importMSDIAL.}
@@ -20,8 +14,6 @@ GRL_bynames(
 \item{ontologies}{NULL, or a data frame, or a character vector of length 1 with a file name in the local working directory of a table. Such table must contain the information about the ontologies to consider, similarly to the table reported in extdata (which is the table that will be used if NULL is passed).}
 
 \item{only_on_kept}{logical. If TRUE (the default) it will run the check on features initially TRUE in the 'kept' column; if FALSE, on all features.}
-
-\item{permissive}{logical. If TRUE (the default), it will finally kept features that are valid considering the chain summed but not for the chain separated (or viceversa); if FALSE, such case will not be finally kept instead.}
 }
 \value{
 The list in which the tables have six additional columns (kept_bynames_chain_summed, reason_bynames_chain_summed, kept_bynames_chain_separated, reason_bynames_chain_separated, kept_bynames, reason_bynames).

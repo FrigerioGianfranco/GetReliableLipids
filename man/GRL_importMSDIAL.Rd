@@ -8,6 +8,7 @@ GRL_importMSDIAL(
   filenameNEG = NULL,
   filenamePOS = NULL,
   add_AnnoLevels = FALSE,
+  add_neutral_mass_calc = TRUE,
   n_last_coloums_to_delete = NULL
 )
 }
@@ -17,6 +18,8 @@ GRL_importMSDIAL(
 \item{filenamePOS}{NULL or a character vector of length 1. The name of the .txt file of the MSDIAL exported table to import from the analyses performed in positive.}
 
 \item{add_AnnoLevels}{logical. If TRUE, an additional column named "AnnoLevels" will be added, and the annotation levels will be calculated considering the cut-offs reported in https://doi.org/10.1007/s00216-022-04207-z.}
+
+\item{add_neutral_mass_calc}{logical. If TRUE, an additional column named "neutral_mass_calc" will be added, containing the calculated neutral mass from the assigned adduct.}
 
 \item{n_last_coloums_to_delete}{or a numeric of length 1. Usually in the exported file from MSDIAL, the last columns are for descriptive statistics of the features. Pass here the number of the last columns that you need to remove. If NULL, these removal will be performed automatically. Also if 0, all the columns will be kept and the sample names modified accordingly.}
 }

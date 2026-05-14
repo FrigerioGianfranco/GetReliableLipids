@@ -23,5 +23,5 @@ checkGRL <- function(GRL) {
     if (!"kept"%in%colnames(GRL$POS)) {stop("If not NULL, GRL$POS should contain a column names 'kept'")}
   }
 
-  if (is.null(GRL$NEG) & is.null(GRL$POS)) {stop("At least one between GRL$NEG and GRL$POS must be positive")}
+  if (is.null(GRL$NEG) & is.null(GRL$POS)) {stop("At least one between GRL$NEG or GRL$POS must be present!")}
 }
