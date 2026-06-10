@@ -1,6 +1,6 @@
 Package: GetReliableLipids
 Title: A workflow to get reliable lipids
-Version: 0.0.4
+Version: 0.0.5
 Authors@R: c(
     person("Gianfranco", "Frigerio", email = "frigerio.gianfranco@hsr.it", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-3538-1443")),

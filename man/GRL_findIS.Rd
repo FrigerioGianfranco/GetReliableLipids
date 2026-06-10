@@ -16,7 +16,7 @@ GRL_findIS(
 \arguments{
 \item{GRL}{a list imported with GRL_importMSDIAL.}
 
-\item{IS_table}{da capire o da fare meglio.}
+\item{IS_table}{NULL, or a data frame, or a character vector of length 1 with a file name in the local working directory of a table. The table in which each row is an internal standard to search.}
 
 \item{check_d}{logical. Should deuterated compounds be automatically checked and classified as internal standards?}
 

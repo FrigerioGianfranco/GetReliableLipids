@@ -3,7 +3,7 @@
 #' Given a list imported with GRL_importMSDIAL, it finds the internal standards by looking for deuterated compounds.
 #'
 #' @param GRL a list imported with GRL_importMSDIAL.
-#' @param IS_table da capire o da fare meglio.
+#' @param IS_table NULL, or a data frame, or a character vector of length 1 with a file name in the local working directory of a table. The table in which each row is an internal standard to search.
 #' @param check_d logical. Should deuterated compounds be automatically checked and classified as internal standards?
 #' @param ppm_error numeric of length 1. Is is the ppm error tolerance for the search of m/z for matching the internal standards with features in the table.
 #' @param rt_window numeric of length 1. If retention time references are provided in the list of Is, this is the window in minutes to match internal standards with features in the table.
@@ -102,7 +102,7 @@ GRL_findIS <- function(GRL, IS_table = NULL, check_d = TRUE, ppm_error = 20, rt_
         columns_with_neutral_mass <- columns_with_neutral_mass[1]
       }
     }
-    if (length(columns_with_neutral_mass)==1) {cat(paste0("\n   - '", columns_with_neutral_mass, "' is the column considered for the neutral formula"))}
+    if (length(columns_with_neutral_mass)==1) {cat(paste0("\n   - '", columns_with_neutral_mass, "' is the column considered for the neutral mass"))}
 
     columns_with_rt <- colnames(IS_table_cheking)[which(grepl("rt", colnames(IS_table_cheking), ignore.case = TRUE) |
                                                           grepl("retention", colnames(IS_table_cheking), ignore.case = TRUE) |

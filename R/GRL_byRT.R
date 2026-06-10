@@ -95,7 +95,7 @@ GRL_byRT <- function(GRL, cutoffs = NULL, only_on_kept = TRUE, RTcolumn = "Avera
   if (is.na(only_on_kept)) {stop("only_on_kept must be exclusively TRUE or FALSE")}
 
   if (length(RTcolumn)!=1) {stop("RTcolumn must be a character of length 1")}
-  if (is.na(RTcolumn)) {stop("RTcolumn must npt be a missing value")}
+  if (is.na(RTcolumn)) {stop("RTcolumn must not be a missing value")}
   if (!is.character(RTcolumn)) {stop("RTcolumn must be a character")}
 
 
@@ -114,7 +114,7 @@ GRL_byRT <- function(GRL, cutoffs = NULL, only_on_kept = TRUE, RTcolumn = "Avera
   }
 
 
-  GRL_byRT_ondf <- function(GRLdf, polarity, cutoffs_tab) {
+  GRL_byRT_ondf <- function(GRLdf, polarity, cutoffs_tab, only_on_kept, RTcolumn) {
     if ("kept_byRT" %in% colnames(GRLdf)) {
       GRLdf <- select(GRLdf, -kept_byRT)
     }
@@ -213,13 +213,13 @@ GRL_byRT <- function(GRL, cutoffs = NULL, only_on_kept = TRUE, RTcolumn = "Avera
 
   cat("\n")
 
+  if (!is.null(GRL$NEG)) {checking_GRL_byRT_ondf(GRLdf = GRL$NEG, polarity = "NEG")}
+  if (!is.null(GRL$POS)) {checking_GRL_byRT_ondf(GRLdf = GRL$POS, polarity = "POS")}
 
   GRL_output <- GRL
 
-  if (!is.null(GRL$NEG)) {checking_GRL_byRT_ondf(GRLdf = GRL$NEG, polarity = "NEG")}
-  if (!is.null(GRL$POS)) {checking_GRL_byRT_ondf(GRLdf = GRL$POS, polarity = "POS")}
-  if (!is.null(GRL$NEG)) {GRL_output$NEG <- GRL_byRT_ondf(GRLdf = GRL$NEG, polarity = "NEG", cutoffs_tab = cutoffs_tab)}
-  if (!is.null(GRL$POS)) {GRL_output$POS <- GRL_byRT_ondf(GRLdf = GRL$POS, polarity = "POS", cutoffs_tab = cutoffs_tab)}
+  if (!is.null(GRL$NEG)) {GRL_output$NEG <- GRL_byRT_ondf(GRLdf = GRL$NEG, polarity = "NEG", cutoffs_tab = cutoffs_tab, only_on_kept = only_on_kept, RTcolumn = RTcolumn)}
+  if (!is.null(GRL$POS)) {GRL_output$POS <- GRL_byRT_ondf(GRLdf = GRL$POS, polarity = "POS", cutoffs_tab = cutoffs_tab, only_on_kept = only_on_kept, RTcolumn = RTcolumn)}
 
   return(GRL_output)
 }
