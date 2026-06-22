@@ -314,7 +314,7 @@ GRL_byRTorder <- function(GRL, ontologies = "GRL_bynames_ontologies.tsv", only_o
     a_cool_progress_bar_part1 <- progress::progress_bar$new(format = paste0("   ", polarity, ", part 1 of 2: reading names [:bar] :percent | :current/:total features"),
                                                             total = length(for_loop_i_vector),
                                                             clear = FALSE,
-                                                            width = 100,
+                                                            width = 105,
                                                             show_after = 0)
     a_cool_progress_bar_part1$tick(0)
 
@@ -478,7 +478,7 @@ GRL_byRTorder <- function(GRL, ontologies = "GRL_bynames_ontologies.tsv", only_o
     a_cool_progress_bar_part2 <- progress::progress_bar$new(format = paste0("   ", polarity, ", part 2 of 2: bulding the 'groups_RTorder' table [:bar] :percent | :current/:total ontologies"),
                                                             total = length(unique(tab_for_checking_the_order$ontology)),
                                                             clear = FALSE,
-                                                            width = 110,
+                                                            width = 105,
                                                             show_after = 0)
     a_cool_progress_bar_part2$tick(0)
 
