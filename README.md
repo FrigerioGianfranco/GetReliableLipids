@@ -44,6 +44,7 @@ For any questions or concerns, do not hesitate to contact me!
 # Credit
 
 This work arises from the fusion of the lipidomics expertise of Radmila Pavlovic and the cheminformatics expertise of Gianfranco Frigerio! The idea behind its development was to translate the manual curation of lipidomics datasets usually performed by Radmila into scalable algorithms, conceived and developed by Gianfranco.
+
 Gianfranco wrote all the functions and documentation, and he is committed to maintaining the package. Radmila gave all the fundamental inputs needed to allow every part of the workflow to be developed, and she has been extensively testing the functions.
 Chiara Ansermino gave some inputs for some functions and contributed to the testing. The work has been conducted within the ProMeFa group at the San Raffaele Scientific Institute in Milan, led by Annapaola Andolfo, who made it possible by putting together and coordinating the group and, in particular, by encouraging this collaboration between Gianfranco and Radmila.
 
