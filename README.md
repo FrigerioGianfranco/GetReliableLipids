@@ -41,7 +41,7 @@ The simple workflow of the package foresees going through the following function
 For any questions or concerns, do not hesitate to contact me!
 
 
-# Credit
+## Credits
 
 This work arises from the fusion of the lipidomics expertise of Radmila Pavlovic and the cheminformatics expertise of Gianfranco Frigerio! The idea behind its development was to translate the manual curation of lipidomics datasets usually performed by Radmila into scalable algorithms, conceived and developed by Gianfranco.
 
