@@ -34,11 +34,56 @@ GRL_findIS <- function(GRL, IS_table = NULL, check_d = TRUE, ppm_error = 20, rt_
   if (!is.logical(ask)) {stop("ask must be exclusively TRUE or FALSE")}
   if (is.na(ask)) {stop("ask must be exclusively TRUE or FALSE")}
 
-  improveformula <- function(frml) {
-    frml <- gsub("([A-Z][a-z]?)(?=[A-Z])", "\\11", frml, perl = TRUE)
-    frml <- gsub("([A-Z][a-z]?)$", "\\11", frml, perl = TRUE)
-    return(frml)
+
+  calculate_neutral_exact_mass <- function(frml) {
+    if (length(frml) != 1L) {stop("Expected one neutral formula.")}
+    if (is.na(frml)) {stop("Expected non-missing value neutral formula.")}
+
+    frml <- trimws(as.character(frml))
+    if (!nzchar(frml)) {stop("Empty neutral formula.")}
+
+    fields <- strsplit(frml, "[[:space:]]+")[[1]]
+
+    fields <- sub("^([1-9][0-9]*)([A-Z][a-z]?)", "[\\1]\\2", fields)
+    fields <- gsub("\\[([1-9][0-9]*)([A-Z][a-z]?)\\]", "[\\1]\\2", fields)
+
+    atom_pattern <- "(?:\\[[1-9][0-9]*\\])?[A-Z][a-z]*(?:[1-9][0-9]*)?"
+    atoms_by_field <- regmatches(fields, gregexpr(atom_pattern, fields, perl = TRUE))
+
+    reconstructed <- vapply(atoms_by_field, paste0, character(1), collapse = "")
+    if (any(reconstructed != fields)) {stop("Unrecognised neutral formula: ", frml)}
+
+    atoms <- unlist(atoms_by_field, use.names = FALSE)
+
+    atoms <- sub("^D([0-9]*)$", "[2]H\\1", atoms)
+    atoms <- sub("^T([0-9]*)$", "[3]H\\1", atoms)
+
+    symbols <- sub("[0-9]+$", "", atoms)
+    count_text <- substring(atoms, nchar(symbols) + 1L)
+    counts <- as.numeric(ifelse(count_text == "", "1", count_text))
+
+    elements <- sub("^\\[[0-9]+\\]", "", symbols)
+    labelled <- startsWith(symbols, "[")
+
+    make_formula <- function(keys, values) {
+      keys <- factor(keys, levels = unique(keys))
+      totals <- tapply(values, keys, sum)
+      paste0(names(totals), format(totals, scientific = FALSE, trim = TRUE),
+             collapse = "")
+    }
+
+    total_formula <- make_formula(elements, counts)
+
+    if (any(labelled)) {
+      isotope_formula <- make_formula(symbols[labelled], counts[labelled])
+      return(as.numeric(MSbox::Iso_mass(F = total_formula, iso = isotope_formula)))
+    }
+
+    as.numeric(MSbox::mass(total_formula))
   }
+
+
+
 
   if (!is.null(IS_table)) {
     if (is.character(IS_table)) {
@@ -87,9 +132,6 @@ GRL_findIS <- function(GRL, IS_table = NULL, check_d = TRUE, ppm_error = 20, rt_
     }
     if (length(columns_with_neutral_formula)==1) {cat(paste0("\n   - '", columns_with_neutral_formula, "' is the column considered for the neutral formula"))}
 
-
-
-
     columns_with_neutral_mass <- colnames(IS_table_cheking)[which(grepl("exact", colnames(IS_table_cheking), ignore.case = TRUE) |
                                                                     grepl("monoisotopic", colnames(IS_table_cheking), ignore.case = TRUE) |
                                                                     grepl("mass", colnames(IS_table_cheking), ignore.case = TRUE))]
@@ -128,7 +170,7 @@ GRL_findIS <- function(GRL, IS_table = NULL, check_d = TRUE, ppm_error = 20, rt_
     stop_vector <- character()
     if (length(columns_with_neutral_formula)==1 & length(columns_with_neutral_mass)==1) {
       for (i in seq(nrow(IS_table_cheked))) {
-        exactmass_calculated[i] <- as.numeric(tryCatch({MSbox::mass(improveformula(pull(IS_table_cheked, columns_with_neutral_formula)[i]))}, error = function(e) {conditionMessage(e)}))
+        exactmass_calculated[i] <- tryCatch(calculate_neutral_exact_mass(IS_table_cheked[[columns_with_neutral_formula]][i]), error = function(e) NA_real_)
 
         if (is.na(exactmass_calculated[i])) {
           stop_vector <- c(stop_vector, paste0("'", pull(IS_table_cheked, columns_with_names[1])[i], "' (row ", IS_table_cheked$IS_id[i], "), molecular formula '", pull(IS_table_cheked, columns_with_neutral_formula)[i], "' not recognised"))
@@ -146,7 +188,7 @@ GRL_findIS <- function(GRL, IS_table = NULL, check_d = TRUE, ppm_error = 20, rt_
       }
     } else if (length(columns_with_neutral_formula)==1 & length(columns_with_neutral_mass)==0) {
       for (i in seq(nrow(IS_table_cheked))) {
-        exactmass_calculated[i] <- as.numeric(tryCatch({MSbox::mass(improveformula(pull(IS_table_cheked, columns_with_neutral_formula)[i]))}, error = function(e) {conditionMessage(e)}))
+        exactmass_calculated[i] <- tryCatch(calculate_neutral_exact_mass(IS_table_cheked[[columns_with_neutral_formula]][i]), error = function(e) NA_real_)
 
         if (is.na(exactmass_calculated[i])) {
           stop_vector <- c(stop_vector, paste0("'", pull(IS_table_cheked, columns_with_names[1])[i], "' (row ", IS_table_cheked$IS_id[i], "), molecular formula '", pull(IS_table_cheked, columns_with_neutral_formula)[i], "' not recognised"))

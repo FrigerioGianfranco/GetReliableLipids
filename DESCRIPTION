@@ -1,6 +1,6 @@
 Package: GetReliableLipids
 Title: A workflow to get reliable lipids
-Version: 0.1
+Version: 0.1.1
 Authors@R: c(
     person("Gianfranco", "Frigerio", email = "frigerio.gianfranco@hsr.it", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-3538-1443")),
@@ -10,7 +10,6 @@ Description: Functions and utilities to have annotation of lipids more robust an
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Depends: R (>= 4.3.1)
 Imports: dplyr, readr, forcats, stringr, ggplot2, tibble, lubridate, tidyr, purrr, readxl, writexl, progress, GetFeatistics, MSbox
 Remotes: github::FrigerioGianfranco/GetFeatistics
@@ -18,3 +17,4 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
