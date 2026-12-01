@@ -17,6 +17,9 @@
 
 .onLoad <- function(libname, pkgname) {
   invisible()
+
+  suppressPackageStartupMessages(library(tidyverse, quietly = TRUE, warn.conflicts = FALSE))
+  suppressPackageStartupMessages(library(GetFeatistics, quietly = TRUE, warn.conflicts = FALSE))
 }
 
 .onAttach <- function(libname, pkgname) {

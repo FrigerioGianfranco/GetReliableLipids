@@ -247,8 +247,11 @@ GRL_byQCintensities_across_polarities <- function(GRL, rt_window = 0.5, QC_colna
 
     if (nrow(GRL_togheter_to_check_fil) == 1) {
 
-      GRL_togheter_output$kept_byQCintensities_across_polarities[which(GRL_togheter_output$Alignment_ID==GRL_togheter_to_check_fil$Alignment_ID)] <- TRUE
-      GRL_togheter_output$reason_byQCintensities_across_polarities[which(GRL_togheter_output$Alignment_ID==GRL_togheter_to_check_fil$Alignment_ID)] <- "unique"
+      thisidx <- which(GRL_togheter_output$Alignment_ID == GRL_togheter_to_check_fil$Alignment_ID &
+                         GRL_togheter_output$polarity == GRL_togheter_to_check_fil$polarity)
+
+      GRL_togheter_output$kept_byQCintensities_across_polarities[thisidx] <- TRUE
+      GRL_togheter_output$reason_byQCintensities_across_polarities[thisidx] <- "unique"
 
     } else {
 
@@ -318,9 +321,12 @@ GRL_byQCintensities_across_polarities <- function(GRL, rt_window = 0.5, QC_colna
 
         if (nrow(GRL_togheter_to_check_fil_thisgr) == 1) {
 
-          GRL_togheter_output$group_byQCintensities_across_polarities[which(GRL_togheter_output$Alignment_ID==GRL_togheter_to_check_fil_thisgr$Alignment_ID)] <- gr
-          GRL_togheter_output$kept_byQCintensities_across_polarities[which(GRL_togheter_output$Alignment_ID==GRL_togheter_to_check_fil_thisgr$Alignment_ID)] <- TRUE
-          GRL_togheter_output$reason_byQCintensities_across_polarities[which(GRL_togheter_output$Alignment_ID==GRL_togheter_to_check_fil_thisgr$Alignment_ID)] <- "unique in group"
+          thissidx <- which(GRL_togheter_output$Alignment_ID == GRL_togheter_to_check_fil_thisgr$Alignment_ID &
+                              GRL_togheter_output$polarity == GRL_togheter_to_check_fil_thisgr$polarity)
+
+          GRL_togheter_output$group_byQCintensities_across_polarities[thissidx] <- gr
+          GRL_togheter_output$kept_byQCintensities_across_polarities[thissidx] <- TRUE
+          GRL_togheter_output$reason_byQCintensities_across_polarities[thissidx] <- "unique in group"
 
         } else {
 
